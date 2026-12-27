@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07070f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; img-src 'self' https://dafhq.com data: https://www.google.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self' https://dafhq.com; font-src 'self'; frame-src https://trypartylol-max.github.io; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>David Lerner · DAF HQ</title>
+<meta name="description" content="David builds his own apps with AI: a habit tracker, a camera-based technique coach, a self-hosted home server and more. Projects and the tools behind them.">
+<meta property="og:title" content="DAF HQ · David Apps Factory">
+<meta property="og:description" content="Apps I build with AI, and the tools I learned in 2026.">
+<meta property="og:image" content="https://dafhq.com/img/og.png">
+<meta property="og:url" content="https://dafhq.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dafhq.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"David Lerner","image":"https://dafhq.com/img/david.jpg","alternateName":"דויד לרנר","url":"https://dafhq.com/","email":"mailto:hello.shaah.app@gmail.com","jobTitle":"AI tools & automation builder","address":{"@type":"PostalAddress","addressLocality":"Tel Aviv","addressCountry":"IL"},"knowsLanguage":["en","he","es"],"knowsAbout":["AI agents","Claude Code","MCP","Supabase","PWA","Google Apps Script","Python","Self-hosting","DNS"],"sameAs":["https://github.com/trypartylol-max","https://www.linkedin.com/in/david-lerner-ai/"]}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070f'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%2322e36a' text-anchor='middle'%3EDAF%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://dafhq.com/img/icon-180.png">
+<style>
+  @font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+  :root{color-scheme:dark;--bg:#07070f;--panel:#0d0d18;--raise:#141422;--line:#1f1f33;--text:#d6d6e2;--soft:#a9a9bf;--muted:#8d8da6;--accent:#22e36a;--disp:Bricolage,system-ui,"Noto Sans Hebrew",sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Hebrew",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  img,video{display:block;max-width:100%}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 22px}
+  nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0 10px}
+  .brand{font:800 20px/1 var(--disp);letter-spacing:.04em;color:#fff}.brand span{color:var(--accent)}
+  .navr{display:flex;align-items:center;gap:28px}.links{display:none}
+  .lang{display:flex;gap:4px}
+  .lang button{min-width:40px;min-height:38px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;font:inherit;font-size:14px;cursor:pointer}
+  .lang button.on{color:#fff;border-color:var(--accent)}
+  .mnav{display:flex;position:sticky;top:0;z-index:5;margin:0 -22px;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .mnav a{flex:1;min-height:46px;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:14.5px;font-weight:600}
+  h1,h2,h3{font-family:var(--disp);color:#fff;font-weight:700;margin:0;text-wrap:balance}
+  h1{font-size:clamp(42px,12vw,54px);line-height:1;letter-spacing:-.035em;margin-bottom:18px}h1 em{font-style:normal;color:var(--accent)}
+  h2{font-size:clamp(34px,3.2vw,46px);line-height:1.05;letter-spacing:-.03em;margin:88px 0 10px;scroll-margin-top:62px}
+  h3{font-size:30px;line-height:1.08;letter-spacing:-.025em}
+  .sub{margin:0 0 28px;color:var(--soft);max-width:58ch}
+  header{padding:28px 0 0}
+  .me{display:flex;gap:16px;align-items:center;margin-bottom:22px}
+  .me img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+  .me p{margin:0;line-height:1.45}.me .open{color:var(--accent)}
+  .lead{margin:0 0 26px;color:var(--soft);font-size:19px;max-width:40ch}
+  .ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;font:700 16px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}
+  .pri{background:var(--accent);color:#07070f}.sec{border-color:#2c2c46;color:#fff;background:none}
+  .ghl{padding:12px 8px;color:var(--soft)}
+  .stage{margin:44px 0 0}@media(max-width:599px){.ghl{display:none}}
+  .stage video{width:min(100%,300px);height:auto;margin:0 auto;border-radius:18px;border:1px solid #34344f}
+  .cap{text-wrap:balance;margin:12px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted)}
+  /* SHAAH: se usa aquí mismo */
+  .feat{background:var(--panel);border-radius:24px;padding:26px 20px}
+  .feat h3{display:flex;align-items:center;gap:14px;font-size:46px;margin-bottom:12px}.feat h3 img{width:52px;height:52px;border-radius:14px}
+  .what{margin:0 0 18px;color:var(--soft)}
+  .feat .what{color:#fff;font-size:20px;line-height:1.35}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:84px;margin:0 0 8px;max-width:420px}.bars i{flex:1;border-radius:3px 3px 0 0}.barsc{margin:0 0 22px}
+  .live{display:none}
+  /* menús que se abren */
+  .stack{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0}.stack li{padding:5px 12px;border-radius:8px;background:#0f2a1c;color:#7df0a8;font-size:15px;font-weight:600;line-height:1.35}
+  .shot{overflow:hidden;border-radius:16px;border:1px solid #2a2a42;background:var(--panel)}.shot img,.shot video{width:100%;height:auto}
+  .ph{height:460px;padding:26px 0 0}.ph img{width:min(300px,82%);margin:0 auto;border-radius:22px 22px 0 0;border:1px solid #34344f;border-bottom:0}
+  .folds{margin-top:36px;border-top:1px solid var(--line)}.plain{margin-top:0}
+  .fold{border-bottom:1px solid var(--line)}
+  summary{display:flex;align-items:center;gap:16px;padding:16px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+  summary>img{width:56px;height:56px;flex:none}summary>span{flex:1;min-width:0}
+  summary b{display:block;font:700 22px/1.2 var(--disp);letter-spacing:-.02em;color:#fff}summary span span{display:block;margin-top:3px;color:var(--soft);font-size:15.5px;line-height:1.4}
+  summary small{display:block;margin-bottom:4px;font-size:14.5px;color:var(--muted)}summary em{flex:none;font-style:normal;font-weight:600;font-size:15px;color:#7df0a8}
+  .les{max-width:66ch}.les p{margin:0 0 14px}.les b{color:#fff}
+  .chev{width:24px;height:24px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[open]>summary .chev{transform:rotate(180deg);stroke:var(--accent)}
+  .in{padding:8px 0 36px}.in p{color:var(--soft)}
+  .duo2{display:grid;gap:22px}.duo2 p{margin:0 0 16px}
+  /* captura con notas */
+  .scr{position:relative;width:min(100%,270px);margin:0 auto}.scr img{width:100%;height:auto;border-radius:26px;border:1px solid #34344f}
+  .scr>i,.map li i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#07070f;font:700 13px/1 system-ui,sans-serif}
+  .scr>i{position:absolute;margin-top:-12px;box-shadow:0 0 0 4px var(--bg)}
+  .map ol{display:contents;list-style:none;margin:0;padding:0}.map{display:flex;flex-direction:column;gap:18px}.map .scr{order:-1;margin-bottom:10px}
+  .map li b{display:flex;align-items:center;gap:10px;color:#fff}.map li span{display:block;margin-top:4px;color:var(--soft)}
+  .side{display:grid;gap:26px;margin-top:52px}.side h3,.tri h3{font-size:24px;margin-bottom:8px}.side p,.tri p{margin:0 0 18px}
+  /* atajo del iPhone, dibujado */
+  .cc{position:relative;width:min(100%,270px);margin:0 auto;padding:44px 18px 18px;border-radius:32px;background:#1a1c2b;border:1px solid #34344f}
+  .pull{position:absolute;top:14px;inset-inline-end:26px;width:44px;height:5px;border-radius:9px;background:#fff}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tiles u{text-decoration:none;aspect-ratio:1;border-radius:20px;background:#2b2e43}.tiles .w{grid-row:span 2;aspect-ratio:auto}
+  .tiles .on{display:grid;place-content:center;justify-items:center;background:var(--accent);color:#07070f;font:800 26px/1 system-ui,sans-serif}.tiles small{margin-top:5px;font-size:12px;font-weight:700}
+  .ask{display:grid;gap:8px;margin-top:16px}.ask span{padding:10px 14px;border-radius:12px;background:#0f1120;color:var(--soft);font-size:15px}
+  .tools li{min-height:56px}.tools li>a,.tools li>i{min-width:56px;text-align:end}
+  /* servidor de casa */
+  .net{display:grid;gap:0;margin-bottom:34px}.nd{padding:18px 20px;border-radius:18px;background:var(--panel);border:1px solid #2a2a42}.nd>b{display:block;color:#fff;font-size:18px}.nd>span{color:var(--soft);font-size:15.5px}
+  .srv{border-color:var(--accent)}.srv ul{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.srv li{padding:11px 13px;border-radius:12px;background:var(--raise);font-size:14.5px;line-height:1.35;color:var(--soft)}.srv li b{display:block;color:#fff;font-size:15.5px}
+  .ln{display:grid;justify-items:center;padding:8px 0;color:#7df0a8;font-weight:600;font-size:15px;line-height:1.3;text-align:center}.ln::before,.ln::after{content:"";width:2px;height:16px;background:var(--accent)}.ln span{padding:5px 0}.ln small{font-size:13.5px;font-weight:400;color:var(--soft)}
+  .tri{display:grid;gap:18px;margin-bottom:10px}
+  /* un cambio real */
+  .chg{display:grid;gap:30px;margin-top:8px}
+  .chg figure{margin:0}.chg figure img{width:100%;height:auto;border-radius:18px;border:1px solid #34344f}
+  .chg figcaption{margin-top:12px;font-weight:600;color:#fff}
+  .vers{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 14px}
+  .vers div{display:flex;align-items:flex-end}.vers img{width:100%;height:auto;border-radius:10px;border:1px solid #2a2a42;opacity:.82}
+  .vers p{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--soft)}.vers b{color:#fff;margin-inline-end:8px}
+  .vers li:last-child{grid-column:1/-1}.vers li:last-child img{opacity:1;border:2px solid var(--accent);border-radius:16px}.vers li:last-child p{color:#fff;font-size:17px}
+  .chg p{margin:0;align-self:center}
+  /* lo aprendido: hitos sobre una línea; el elegido se lee debajo */
+  .mile{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -22px;padding:4px 22px 10px;scroll-padding:0 22px}.mile::-webkit-scrollbar{display:none}
+  .mile button{flex:0 0 min(62vw,240px);display:flex;flex-direction:column;align-items:flex-start;scroll-snap-align:start;padding:6px 0;background:none;border:0;color:var(--soft);font:inherit;text-align:start;cursor:pointer}
+  .mile button:focus-visible{outline:0}
+  .mile em{display:flex;align-items:flex-end;gap:7px;padding-inline-end:14px;font-style:normal;color:#77778f;transition:color .3s}
+  .mile em bdi{font:700 38px/1 var(--disp);letter-spacing:-.03em}.mile em span{font-size:14.5px;font-weight:600;line-height:1.2;padding-bottom:2px}
+  .mile .past em{color:#7df0a8}.mile [aria-selected=true] em{color:var(--accent)}.mile [aria-selected=true] em bdi{color:#fff}
+  .mile small{margin-bottom:5px;font-size:15px;line-height:1.4;color:var(--muted);white-space:nowrap}
+  .mile i{position:relative;align-self:stretch;height:20px;margin:12px 0 16px}
+  .mile i::before{content:"";position:absolute;inset:9px 0 auto;height:2px;background:linear-gradient(var(--accent),var(--accent)) 0 0/0 100% no-repeat #34344f;transition:background-size .45s}[dir=rtl] .mile i::before{background-position:100% 0}
+  .mile i::after{content:"";position:absolute;top:2px;inset-inline-start:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid #55556f;transition:box-shadow .2s}
+  .mile .past i::before{background-size:100% 100%}
+  .mile .past i::after,.mile [aria-selected=true] i::after{background:var(--accent);border-color:var(--accent)}
+  .mile [aria-selected=true] i::after{box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--accent)}
+  .mile button:focus-visible i::after{box-shadow:0 0 0 5px var(--bg),0 0 0 8px #fff}
+  .mile button:last-child i::before{background:linear-gradient(to right,#34344f,transparent)}[dir=rtl] .mile button:last-child i::before{background:linear-gradient(to left,#34344f,transparent)}
+  .mile b{padding-inline-end:22px;font:700 21px/1.2 var(--disp);letter-spacing:-.015em;color:var(--soft);text-wrap:balance}
+  .mile button:hover b,.mile [aria-selected=true] b{color:#fff}.mile [aria-selected=true] small{color:var(--text)}
+  .mile button:last-child{flex-basis:calc(100vw - 44px)}
+  .mpan{position:relative;display:grid;margin-top:22px;padding:26px 22px;border-radius:20px;background:var(--panel);border:1px solid #2a2a42}
+  .mpan::before{content:"";position:absolute;top:-8px;inset-inline-start:22px;width:14px;height:14px;rotate:45deg;background:var(--panel);border:solid #2a2a42;border-width:1px 0 0 1px;transition:inset-inline-start .45s}
+  .mpan>div{grid-area:1/1;max-width:none;display:grid;gap:22px;align-content:start;visibility:hidden;opacity:0}.mpan>.on{visibility:visible;opacity:1;transition:opacity .3s}
+  .mpan .mlead{color:#fff;font-size:19px;line-height:1.4}
+  .mpan .mfoot{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0}.mfoot em{font-style:normal;font-weight:600;color:var(--soft)}.mfoot a{font-weight:600}
+  .mles{align-self:stretch;padding-top:20px;border-top:1px solid #2a2a42}.les .mles b{display:block;margin-bottom:8px;color:var(--accent);font-size:15px}
+  .les .mles p{margin:0;font:700 23px/1.25 var(--disp);letter-spacing:-.015em;color:#fff;text-wrap:balance}.mles p::first-letter{text-transform:uppercase}
+  @media (prefers-reduced-motion:reduce){.mile *,.mile i::before,.mile i::after,.mpan::before,.mpan>.on{transition:none}}
+  @media (min-width:1000px){.mile{margin:0;padding:4px 0 10px;overflow:visible}.mile button,.mile button:last-child{flex:1 1 0;min-width:0}.mile em bdi{font-size:clamp(38px,3.6vw,52px)}
+    .mpan{margin-top:26px;padding:36px 38px}.mpan::before{inset-inline-start:calc(var(--n,0)*20% + 24px)}.mpan>div{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(36px,5vw,76px)}.mpan .mlead{font-size:22px}
+    .mles{padding:0;padding-inline-start:clamp(28px,3vw,44px);border:0;border-inline-start:1px solid #2a2a42}.les .mles p{font-size:clamp(24px,2.1vw,30px)}}
+  /* herramientas: cada una con su prueba */
+  .tools{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+  .tools li{display:grid;gap:2px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .tools b{color:#fff;font-size:17.5px}.tools span{color:var(--soft)}
+  .tools a{padding:6px 0;font-weight:600;justify-self:start}
+  .contact{display:grid;gap:26px}
+  .contact p{margin:0;max-width:52ch;font-size:18px}
+  .cl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:4px}.cl a{display:inline-block;padding:7px 0}
+  footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:80px 0 90px;color:var(--muted);font-size:14px}
+  #consent{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;max-width:400px;margin:0 auto;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#12121f;border:1px solid #2c2c46;border-radius:14px;padding:6px;padding-inline-start:14px;font-size:14px}
+  #consent p{margin:0}#consent .ctas{flex-wrap:nowrap;gap:6px}#consent .btn{min-width:48px;min-height:44px;padding:0 12px;font-size:14px}#consent .sec{border:0}
+  @media (max-width:639px){
+    .stage video{width:min(100%,250px)}.stage .cap{text-align:center}
+    h2{margin-top:72px}
+    summary{flex-wrap:wrap;gap:10px 14px;position:relative;padding-inline-end:38px}summary .chev{position:absolute;inset-inline-end:0;top:22px}summary>span{flex:1 1 0}summary em{flex-basis:100%;font-size:14.5px}
+    .chg{grid-template-columns:1fr 1fr;gap:24px 14px}.chg p{grid-column:1/-1}.chg figure img{border-radius:12px}.chg figcaption{font-size:15px;line-height:1.35}
+    .tools li{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0}.tools b{grid-column:1;font-size:16.5px}.tools span{grid-column:1;font-size:15px;line-height:1.4}.tools a{grid-column:2;grid-row:1/3;min-height:44px;display:flex;align-items:center}
+  }
+  @media (min-width:640px) and (max-width:999px){.duo2{grid-template-columns:1fr 1fr;gap:28px}.duo2.one{grid-template-columns:1fr}.chg{grid-template-columns:1fr 1fr}.chg p{grid-column:1/-1}.vers{grid-template-columns:repeat(3,1fr);gap:28px 20px}.vers li:last-child{grid-column:auto}}
+  @media (min-width:1000px){
+    .wrap{padding:0 clamp(40px,4vw,64px)}
+    nav{padding:26px 0}.mnav{display:none}
+    .links{display:flex;gap:4px}.links a{color:var(--text);padding:8px 12px}
+    header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);gap:clamp(32px,4.4vw,68px);align-items:center;padding:clamp(28px,5vh,60px) 0 0}
+    h1{font-size:clamp(48px,5.1vw,76px);margin-bottom:22px}
+    .lead{font-size:21px;line-height:1.45}
+    .stage{margin:0}.stage video{width:100%;border:0;border-radius:0}.stage .cap{text-align:center}
+    h2{margin-top:130px;scroll-margin-top:32px}.sub{font-size:18px;margin-bottom:36px}
+    .feat{display:grid;grid-template-columns:minmax(0,470px) 390px;justify-content:center;gap:clamp(48px,7vw,112px);align-items:center;padding:clamp(36px,4vw,60px)}
+    .feat h3{font-size:clamp(56px,5.4vw,80px);gap:20px;margin-bottom:16px}.feat h3 img{width:68px;height:68px;border-radius:18px}
+    .feat .what{font-size:24px}.bars{height:112px;gap:6px}.barsc{margin-bottom:26px}
+    .feat .month{display:none}
+    .live{display:block;position:relative;width:390px;height:740px;border-radius:30px;overflow:hidden;border:1px solid #34344f;background:#07070f}
+    .live iframe{width:100%;height:100%;border:0;display:block}
+    .live img{width:100%;height:100%;object-fit:cover;object-position:top;opacity:.3}
+    .live .go{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 50%,rgba(7,7,15,.96) 0 30%,rgba(7,7,15,.35) 62%)}
+    .live .go p{margin:0;color:#fff;font-size:17px;line-height:1.45;max-width:26ch}
+    summary{padding:22px 0;gap:22px}summary>img{width:64px;height:64px}summary b{font-size:28px}summary span span{font-size:17.5px}
+    .in{padding:14px 0 56px;font-size:18px}
+    .folds:not(.plain) .in{padding-inline-start:86px}
+    .duo2{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,4vw,60px);align-items:center}.duo2.one{grid-template-columns:1fr}
+    .map{display:grid;grid-template-columns:minmax(0,1fr) 330px minmax(0,1fr);gap:0;padding-bottom:54px}.map .scr{order:0;width:330px;margin:0}.map .scr>i,.map li i{display:none}
+    .map ol{display:block;position:relative;z-index:1}.map li{position:absolute;top:var(--y);transform:translateY(-50%);width:calc(100% - 74px)}
+    .map .na li{inset-inline-start:0;text-align:end}.map .na li b{justify-content:flex-end}.map .nb li{inset-inline-end:0}
+    .map li::after{content:"";position:absolute;top:50%;width:76px;height:2px;background:var(--accent)}.map li::before{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-4px;border-radius:50%;background:var(--accent);z-index:2}
+    .map .na li::after{inset-inline-start:calc(100% + 14px)}.map .na li::before{inset-inline-start:calc(100% + 84px)}
+    .map .nb li::after{inset-inline-end:calc(100% + 14px)}.map .nb li::before{inset-inline-end:calc(100% + 84px)}
+    .side{grid-template-columns:330px minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:center;margin-top:44px;max-width:900px;margin-inline:auto}.side .scr,.cc{width:300px}.side h3{font-size:32px}.tri h3{font-size:22px}
+    .net{grid-template-columns:minmax(0,3fr) 124px minmax(0,7fr) 100px minmax(0,3fr);align-items:center}.srv ul{grid-template-columns:1fr 1fr}
+    .ln{grid-template-columns:1fr;padding:0}.ln::before{width:100%;height:2px}.ln::after{display:none}.ln span{padding:8px 6px 0}
+    .tri{grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:26px}
+    .vers{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,3vw,44px);margin-bottom:28px}
+    .vers div{min-height:clamp(170px,18.5vw,232px)}.vers li:last-child{grid-column:auto}.vers p{font-size:16.5px}
+    .chg{grid-template-columns:minmax(0,3.2fr) minmax(0,3.2fr) minmax(0,4fr);gap:clamp(28px,3.4vw,52px);align-items:center;margin-top:0}
+    .tools li{grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;align-items:center;padding:14px 0}
+    .contact{grid-template-columns:1fr auto;align-items:start}
+    .contact .ctas{flex-direction:column;align-items:stretch}
+    .cl{grid-template-columns:repeat(2,max-content);gap:4px 48px}
+    footer{margin:110px 0 40px}
+  }
+  @media (min-width:1800px){.wrap{zoom:1.2}}
+  @media (min-width:2300px){.wrap{zoom:1.42}}
+nav{border-bottom:1px solid #30303e;padding:14px 0}.brand{text-decoration:none}.lang button{min-width:44px;min-height:44px;color:#cccddd;border:0}.lang button.on{color:var(--accent);background:#12261f}.me img{width:48px;height:48px}.me{gap:12px;margin-bottom:15px;font-size:15px}.me p{line-height:1.28}.stage video{width:100%;border:0}.stage{margin:20px 0 0}.stage .cap{text-align:center;font-size:14px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}.tile{display:block;border:1px solid #333343;border-radius:16px;overflow:hidden;background:#0f0f19;text-decoration:none;transition:.2s}.tile:hover,.tile:focus-visible{border-color:var(--accent);transform:translateY(-3px)}.cover{aspect-ratio:2.2;display:flex;align-items:center;justify-content:center;background:linear-gradient(120deg,#211a3a,#131225);overflow:hidden}.cover video{width:100%;height:100%;object-fit:cover}.cover svg{height:95%;max-width:100%}.tile:last-child .cover{background:radial-gradient(ellipse at center,#193452,#0b1121)}.cover .bars{width:85%;height:66%;margin:0;gap:3px}.cover .cap,.cover .barsc{display:none}.tile strong{display:block;font:700 25px var(--disp);margin:15px 18px 4px;color:white}.tile strong span{float:inline-end;color:var(--accent);font-size:19px}.tile p{margin:0 18px 19px;font-size:16px;color:#c0bfd1;line-height:1.4}h2{margin-top:54px;padding-top:28px;border-top:1px solid #30303e;scroll-margin-top:70px}#projects{margin-top:36px}.feat,details{scroll-margin-top:90px}.steps{display:flex;align-items:center;gap:12px;margin:12px 0}.steps button{border:1px solid #434354;color:white;background:var(--panel);border-radius:10px;width:44px;height:44px;font-size:21px;cursor:pointer}.steps button:disabled{opacity:.35}.steps span{color:var(--accent)}[dir=rtl] .steps button{transform:scaleX(-1)}
+@media(min-width:1000px){nav{position:sticky;top:0;background:var(--bg);z-index:10}.stage{margin:0}header{grid-template-columns:1fr 1.08fr;gap:3%;padding-top:38px}h1{font-size:clamp(46px,4.45vw,66px);margin-bottom:16px}.lead{font-size:19px;margin-bottom:20px}.steps{display:none}.links a{padding:8px}.navr{gap:14px}}
+@media(max-width:999px){.gallery{gap:12px}.mnav a{font-size:13px}.lead{font-size:17px;margin-bottom:18px}.ghl{display:inline-flex;font-size:14px}header .btn{font-size:14px;padding:0 12px}header .ctas{gap:8px}h1{font-size:clamp(36px,10.6vw,52px)}.stage{max-width:590px;margin:24px auto 0}.lang{gap:1px}.tile strong{font-size:22px}.tile p{font-size:15px}.chg{grid-template-columns:1fr 1fr}.chg p{grid-column:1/-1}}
+@media(max-width:720px){.gallery{grid-template-columns:1fr;gap:18px}.cover{aspect-ratio:2.35}.me{font-size:14px}#projects{margin-top:22px}h2{font-size:29px;padding-top:22px}.stage .cap{font-size:12px}header .ctas .btn{padding:0 10px;font-size:13px}header .ghl{font-size:13px}.mnav a{font-size:clamp(11px,3.3vw,14px)}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var GH='https://github.com/trypartylol-max/';
+var T={
+en:{dir:"ltr",nav:["Projects","What I learned","How I build","Toolkit","Contact"],place:"Tel Aviv",open:"Open to junior AI / automation roles",
+ h1:"I build my own apps <em>with AI.</em>",lead:"I'm David. In 2026 I went from zero to shipping real apps.",
+ cv:"Download CV",cvf:"https://dafhq.com/cv/David_Lerner_CV_EN.pdf",stage:"SHAAH, my habit tracker: one day going from C to S.",
+ projT:"Projects",projS:"All of them are apps I use. The screens show sample data.",
+ shaah:"Habit tracker that grades every day from F to S+.",tryHere:"Use it right here",hint:"Tap ✓ on Exercise and watch the C go up. It's the real app, nothing is saved.",full:"Try the demo",openApp:"Open the app",
+ coach:"The phone watches you train and corrects you, out loud.",coachC:"The app's own example: it spots a banana back and says how to fix it.",
+ net:"Checks my home network and warns me when something looks wrong.",netC:"Sample network: a new camera shows up with an unsafe port open.",
+ coc:"Runs my kitchen: what to use first, inventory, shopping list and recipe book.",esc:"What's left this month, one tap to log an expense, and all my apps.",
+ cloud:"An old 2011 MacBook Pro turned into my own cloud: photos, files and fewer ads around the house.",
+ cocN:[["b", 21, "Three ways to add", "Typing several things at once, taking a photo of the receipt, or telling Siri."], ["a", 48, "What expires first", "It goes on top, in red or amber, next to a recipe that uses it."], ["b", 87, "Everything I have", "Fridge, freezer and pantry, with how much is left of each thing."], ["a", 96, "Home, shopping, cooking", "Cooking shows what I can make with what's already here and plans the week. What's missing goes to the shopping list."]],sup:["Super mode", "For when I'm at the supermarket. Only what I need now, sorted by aisle, in big letters, and the screen stays on. I tap what goes in the cart and it moves to the inventory with its date."],escN:[["a", 13, "Money", "What's left this month, how much that is per day, and what came in and went out."], ["b", 29, "An expense, on the spot", "Amount, category and place. The month updates right away."], ["a", 55, "Calendar", "My next few days. I add events by typing them the way I'd say them."], ["b", 78, "SHAAH", "Two rings: today's grade and the average of the last 7 days."], ["a", 95, "The other apps", "Each one is a separate project. Escritorio brings them together and opens them."]],bfr:["Before: one button on my iPhone", "It started as a shortcut in Control Center. I swiped down from the corner, tapped the button and typed the amount, the category and the place. It worked, but I couldn't see how the month was going. Escritorio does the same and shows the whole month around it.", "Expense", ["Amount", "Category", "Place"]],hc:{"dev": ["My devices", "Phone and computer"], "ln": "private", "srv": "Recycled, running Linux", "app": [["Photos", "backed up from my phone"], ["Files", "in a folder I control"], ["Ads", "blocked before they load"], ["Alerts", "if something stops working"]], "out": ["The house", "Everyone gets fewer ads"], "pr": [["A computer from 2011", "Instead of throwing it away, I gave it a job. Before each update I check that everything still works on hardware this old."], ["A keyboard missing a letter", "The “i” key is dead, so I run it from my other computer."], ["It gets up on its own", "After a restart everything comes back without me touching it."]]},
+ leT:"What I learned directing AI",leS:"Seven months on SHAAH. The dates and the test counts come from its history on GitHub.",lesson:"What I learned:",proof:"See it on GitHub",le:[["May to September", "I asked for a whole file", "Almost every change was a new file that I uploaded by hand.", "0 tests", "More than 200 uploads, one on top of the other. The only way to know if something broke was to use the app.", "ask for one change at a time, so I can tell what caused what."], ["October", "I asked for one change, with a test", "First pull request on the 16th, first tests on the 19th.", "over 350 tests", "I stopped describing only what I wanted and started describing how we would know it works.", "a clear request includes the check."], ["9 and 10 November", "I wrote the rules down", "A guide that every agent reads before touching the code.", "over 600 tests", "It says what they can't touch, the path from local to test data to live, and that nothing goes live until I say so.", "an agent starts from zero each time. If a decision isn't written, it gets lost."], ["15 November", "I turned a mistake into a rule", "For four days I published design changes without running the browser tests.", "314 browser tests, green again", "20 tests were failing. A full review on the 15th found them and they were fixed that same day. The guide now says to run the tests for the area you touch before publishing.", "going fast only works if something is watching."], ["December", "I direct, agents split the work", "A coordinator agent decides whether a task needs more agents. I review and choose.", "7 apps, each its own project", "Changes to the main version only go in through a reviewed request. When an agent brings five proposals, I can take four and leave one as it was.", "my job is to set the goal, choose, and know when to say no."]],
+ chT:"How I build",chS:"Four real examples. Open the one you like.",x1:["One button, six versions", "I redid SHAAH's Work card from 25 to 29 October until one tap was enough."],x2:["From the first version to today", "Seven months of SHAAH, side by side."],x3:["Icons that looked alike", "Three circles on black became one color and one shape per app."],x4:["A screen that opened wrong", "SHAAH's Log showed a form nobody asked for."],v:["Bars, labels and a separate button", "As pills, too many small boxes", "Three big blocks, a lot of weight", "Back to bars, with one clear button", "The week's total joins in", "The whole card is the button. Each goal draws one side of the triangle."],may:"26 May 2026, the first version",now:"25 December 2026",res:"More than 780 commits on 67 different days. I decide what stays and what goes; AI agents help me write the code.",bef:"Before",aft:"After",icP:"I use these apps side by side, so I should find each one without reading. SHAAH kept its icon; the rest changed around it.",logP:"Now the day's list comes first and the form opens when you tap an activity. 9 files changed, 332 unit tests passed.",pr2:"See the change on GitHub",bars:"A sample month: the taller the bar, the better the day.",tools:"10 tools",
+ toolT:"Toolkit",toolS:"Each one with the place where I used it.",see:"See it",
+ conT:"Let's talk",conP:"If you're hiring for AI, automation or solutions roles, or want to know how something here was built, write to me.",mail:"Email me",loc:"Tel Aviv, Israel. English, Hebrew, Spanish",upd:"Last updated: December 2026",
+ ck:["Allow Google Analytics?","Yes","No","Counts visits. Nothing is stored unless you accept."]},
+es:{dir:"ltr",nav:["Proyectos","Lo que aprendí","Cómo construyo","Herramientas","Contacto"],place:"Tel Aviv",open:"Busco roles junior de IA / automatización",
+ h1:"Construyo mis propias apps <em>con IA.</em>",lead:"Soy David. En 2026 pasé de cero a publicar apps de verdad.",
+ cv:"Descargar CV (inglés)",cvf:"https://dafhq.com/cv/David_Lerner_CV_EN.pdf",stage:"SHAAH, mi tracker de hábitos: un día que sube de C a S.",
+ projT:"Proyectos",projS:"Son apps que uso. Las pantallas muestran datos de ejemplo.",
+ shaah:"Tracker de hábitos que le pone nota a cada día, de F a S+.",tryHere:"Úsala aquí mismo",hint:"Toca ✓ en Exercise y mira cómo sube la C. Es la app real y no se guarda nada.",full:"Probar la demo",openApp:"Abrir la app",
+ coach:"El celular te mira entrenar y te corrige en voz alta.",coachC:"El ejemplo de la propia app: detecta la espalda en banana y dice cómo corregirla.",
+ net:"Revisa la red de mi casa y me avisa si algo se ve mal.",netC:"Red de ejemplo: aparece una cámara nueva con un puerto inseguro abierto.",
+ coc:"Maneja mi cocina: qué usar primero, inventario, lista de compras y recetario.",esc:"Lo que queda del mes, un toque para anotar un gasto y todas mis apps.",
+ cloud:"Un MacBook Pro 2011 convertido en mi propia nube: fotos, archivos y menos anuncios en la casa.",
+ cocN:[["b", 21, "Tres formas de agregar", "Escribir varias cosas de una vez, tomarle foto al ticket o decírselo a Siri."], ["a", 48, "Lo que vence primero", "Va arriba, en rojo o ámbar, junto a una receta que lo usa."], ["b", 87, "Todo lo que tengo", "Nevera, congelador y despensa, con cuánto queda de cada cosa."], ["a", 96, "Casa, compras, cocinar", "Cocinar muestra qué puedo hacer con lo que ya hay y arma el plan de la semana. Lo que falta pasa a la lista de compras."]],sup:["Modo súper", "Para cuando estoy en el supermercado. Solo lo que necesito ya, ordenado por pasillo, en letra grande y con la pantalla siempre encendida. Toco lo que meto al carro y pasa al inventario con su fecha."],escN:[["a", 13, "Dinero", "Lo que queda del mes, cuánto es por día, y lo que entró y salió."], ["b", 29, "Un gasto, en el momento", "Monto, categoría y lugar. El mes se actualiza al instante."], ["a", 55, "Calendario", "Mis próximos días. Agrego eventos escribiéndolos como los diría."], ["b", 78, "SHAAH", "Dos anillos: la nota de hoy y el promedio de los últimos 7 días."], ["a", 95, "Las otras apps", "Cada una es un proyecto aparte. Escritorio las junta y las abre."]],bfr:["Antes: un botón en mi iPhone", "Empezó como un atajo en el Centro de Control. Deslizaba desde la esquina, tocaba el botón y escribía el monto, la categoría y el lugar. Funcionaba, pero no veía cómo iba el mes. Escritorio hace lo mismo y muestra todo el mes alrededor.", "Gasto", ["Monto", "Categoría", "Lugar"]],hc:{"dev": ["Mis dispositivos", "Celular y computadora"], "ln": "privado", "srv": "Reciclado, con Linux", "app": [["Fotos", "copia de las de mi celular"], ["Archivos", "en una carpeta que controlo yo"], ["Anuncios", "bloqueados antes de cargar"], ["Avisos", "si algo deja de funcionar"]], "out": ["La casa", "Todos ven menos anuncios"], "pr": [["Una computadora de 2011", "En vez de botarla, le di un trabajo. Antes de cada actualización reviso que todo siga funcionando en un equipo tan viejo."], ["Un teclado sin una letra", "La tecla «i» no funciona, así que la manejo desde mi otra computadora."], ["Se levanta sola", "Después de un reinicio todo vuelve sin que yo toque nada."]]},
+ leT:"Lo que aprendí dirigiendo IA",leS:"Siete meses con SHAAH. Las fechas y el número de pruebas salen de su historial en GitHub.",lesson:"Lo que aprendí:",proof:"Verlo en GitHub",le:[["De mayo a septiembre", "Pedía un archivo entero", "Casi cada cambio era un archivo nuevo que subía a mano.", "0 pruebas", "Más de 200 subidas, una encima de la otra. La única forma de saber si algo se había roto era usar la app.", "pedir un cambio a la vez, para saber qué causó qué."], ["Octubre", "Pedía un cambio, con su prueba", "Primer pull request el día 16, primeras pruebas el 19.", "más de 350 pruebas", "Dejé de describir solo lo que quería y empecé a describir cómo sabríamos que funciona.", "un pedido claro incluye cómo comprobarlo."], ["9 y 10 de noviembre", "Escribí las reglas", "Una guía que cada agente lee antes de tocar el código.", "más de 600 pruebas", "Dice qué no pueden tocar, el camino de local a datos de prueba y a producción, y que nada se publica hasta que yo lo diga.", "un agente empieza de cero cada vez. Si una decisión no está escrita, se pierde."], ["15 de noviembre", "Convertí un error en regla", "Durante cuatro días publiqué cambios de diseño sin correr las pruebas de navegador.", "314 pruebas de navegador, otra vez en verde", "Había 20 pruebas fallando. Una revisión completa el día 15 las encontró y se arreglaron ese mismo día. Ahora la guía dice que se corren las pruebas de la zona que tocas antes de publicar.", "ir rápido solo funciona si algo está vigilando."], ["Diciembre", "Yo dirijo, los agentes se reparten el trabajo", "Un agente coordinador decide si una tarea necesita más agentes. Yo reviso y elijo.", "7 apps, cada una con su proyecto", "A la versión principal solo se entra con una solicitud revisada. Si un agente trae cinco propuestas, puedo tomar cuatro y dejar una como estaba.", "mi trabajo es poner el objetivo, elegir y saber cuándo decir que no."]],
+ chT:"Cómo construyo",chS:"Cuatro ejemplos reales. Abre el que quieras.",x1:["Un botón, seis versiones", "Rehíce la tarjeta Work de SHAAH del 25 al 29 de octubre hasta que bastó un toque."],x2:["De la primera versión a hoy", "Siete meses de SHAAH, lado a lado."],x3:["Iconos que se parecían", "Tres círculos sobre negro pasaron a ser un color y una forma por app."],x4:["Una pantalla que abría mal", "El Log de SHAAH mostraba un formulario que nadie pidió."],v:["Barras, etiquetas y un botón aparte", "En pastillas, demasiadas cajitas", "Tres bloques grandes, mucho peso", "De vuelta a las barras, con un botón claro", "Se suma el total de la semana", "Toda la tarjeta es el botón. Cada meta dibuja un lado del triángulo."],may:"26 de mayo de 2026, la primera versión",now:"25 de diciembre de 2026",res:"Más de 780 cambios guardados en 67 días distintos. Yo decido qué se queda y qué se va; los agentes de IA me ayudan a escribir el código.",bef:"Antes",aft:"Después",icP:"Uso estas apps una al lado de la otra, así que quiero encontrar cada una sin leer. SHAAH conservó su icono; las demás cambiaron a su alrededor.",logP:"Ahora sale primero la lista del día y el formulario se abre al tocar una actividad. 9 archivos cambiados, 332 pruebas unitarias en verde.",pr2:"Ver el cambio en GitHub",bars:"Un mes de ejemplo: cuanto más alta la barra, mejor el día.",tools:"10 herramientas",
+ toolT:"Herramientas",toolS:"Cada una con el lugar donde la usé.",see:"Ver",
+ conT:"Hablemos",conP:"Si buscas a alguien para IA, automatización o soluciones, o quieres saber cómo construí algo de aquí, escríbeme.",mail:"Escríbeme",loc:"Tel Aviv, Israel. Inglés, hebreo, español",upd:"Actualizado: diciembre 2026",
+ ck:["¿Permitir Google Analytics?","Sí","No","Cuenta visitas. No se guarda nada a menos que aceptes."]},
+he:{dir:"rtl",nav:["פרויקטים","מה למדתי","איך אני בונה","כלים","יצירת קשר"],place:"תל אביב",open:"מחפש תפקיד ג׳וניור ב־AI / אוטומציה",
+ h1:"אני בונה אפליקציות משלי <em>עם AI.</em>",lead:"אני דויד. ב־2026 עברתי מאפס לאפליקציות אמיתיות באוויר.",
+ cv:"הורדת קורות חיים",cvf:"https://dafhq.com/cv/David_Lerner_CV_HE.pdf",stage:"SHAAH, אפליקציית ההרגלים שלי: יום אחד שעולה מ־C ל־S.",
+ projT:"פרויקטים",projS:"אלה אפליקציות שאני משתמש בהן. במסכים מוצגים נתונים לדוגמה.",
+ shaah:"אפליקציית הרגלים שנותנת ציון לכל יום, מ־F עד S+.",tryHere:"לנסות כאן",hint:"לחצו על ✓ ב־Exercise וראו איך הציון עולה. זו האפליקציה האמיתית, ושום דבר לא נשמר.",full:"לנסות את הדמו",openApp:"לפתיחת האפליקציה",
+ coach:"הטלפון צופה בך מתאמן ומתקן אותך בקול.",coachC:"הדוגמה של האפליקציה עצמה: היא מזהה גב קשתי ואומרת איך לתקן.",
+ net:"בודק את הרשת הביתית ומתריע כשמשהו נראה לא תקין.",netC:"רשת לדוגמה: מופיעה מצלמה חדשה עם פורט לא בטוח פתוח.",
+ coc:"מנהל לי את המטבח: במה להשתמש קודם, מלאי, רשימת קניות וספר מתכונים.",esc:"מה נשאר החודש, רישום הוצאה בנגיעה, וכל האפליקציות שלי.",
+ cloud:"מקבוק פרו 2011 ישן שהפך לענן הפרטי שלי: תמונות, קבצים ופחות פרסומות בבית.",
+ cocN:[["b", 21, "שלוש דרכים להוסיף", "להקליד כמה דברים בבת אחת, לצלם את הקבלה או להגיד ל־Siri."], ["a", 48, "מה שתוקפו פג קודם", "מופיע למעלה, באדום או בכתום, ליד מתכון שמשתמש בו."], ["b", 87, "כל מה שיש לי", "מקרר, מקפיא ומזווה, עם הכמות שנשארה מכל דבר."], ["a", 96, "בית, קניות, בישול", "מסך הבישול מראה מה אפשר להכין ממה שכבר יש ומתכנן את השבוע. מה שחסר עובר לרשימת הקניות."]],sup:["מצב סופר", "כשאני בסופרמרקט. רק מה שצריך עכשיו, לפי מחלקות, באותיות גדולות, והמסך נשאר דלוק. אני נוגע במה שנכנס לעגלה והוא עובר למלאי עם התאריך שלו."],escN:[["a", 13, "כסף", "כמה נשאר החודש, כמה זה יוצא ליום, ומה נכנס ומה יצא."], ["b", 29, "הוצאה, ברגע שהיא קורית", "סכום, קטגוריה ומקום. החודש מתעדכן מיד."], ["a", 55, "יומן", "הימים הקרובים שלי. אני מוסיף אירועים בכתיבה חופשית, כמו שהייתי אומר אותם."], ["b", 78, "SHAAH", "שתי טבעות: הציון של היום והממוצע של 7 הימים האחרונים."], ["a", 95, "שאר האפליקציות", "כל אחת היא פרויקט נפרד. Escritorio מרכז ופותח אותן."]],bfr:["לפני כן: כפתור אחד באייפון", "זה התחיל כקיצור דרך במרכז הבקרה. החלקתי מהפינה, נגעתי בכפתור והקלדתי סכום, קטגוריה ומקום. זה עבד, אבל לא ראיתי איך החודש מתקדם. Escritorio עושה את אותו הדבר ומראה את כל החודש מסביב.", "הוצאה", ["סכום", "קטגוריה", "מקום"]],hc:{"dev": ["המכשירים שלי", "טלפון ומחשב"], "ln": "פרטי", "srv": "ממוחזר, עם Linux", "app": [["תמונות", "גיבוי מהטלפון שלי"], ["קבצים", "בתיקייה שבשליטתי"], ["פרסומות", "נחסמות לפני שהן נטענות"], ["התראות", "אם משהו מפסיק לעבוד"]], "out": ["הבית", "פחות פרסומות לכולם"], "pr": [["מחשב משנת 2011", "במקום לזרוק אותו, נתתי לו עבודה. לפני כל עדכון אני בודק שהכול ממשיך לעבוד על מחשב כל כך ישן."], ["מקלדת בלי אות אחת", "המקש i לא עובד, אז אני מפעיל אותו מהמחשב השני שלי."], ["קם לבד", "אחרי הפעלה מחדש הכול חוזר בלי שאגע בכלום."]]},
+ leT:"מה למדתי מהובלת סוכני AI",leS:"שבעה חודשים עם SHAAH. התאריכים ומספר הבדיקות לקוחים מההיסטוריה שלה ב־GitHub.",lesson:"מה למדתי:",proof:"לצפייה ב־GitHub",le:[["ממאי עד ספטמבר", "ביקשתי קובץ שלם", "כמעט כל שינוי היה קובץ חדש שהעליתי ידנית.", "0 בדיקות", "יותר מ־200 העלאות, אחת על השנייה. הדרך היחידה לדעת אם משהו נשבר הייתה להשתמש באפליקציה.", "לבקש שינוי אחד בכל פעם, כדי לדעת מה גרם למה."], ["אוקטובר", "ביקשתי שינוי אחד, עם בדיקה", "ה־pull request הראשון ב־16 בחודש, הבדיקות הראשונות ב־19.", "יותר מ־350 בדיקות", "הפסקתי לתאר רק מה אני רוצה והתחלתי לתאר איך נדע שזה עובד.", "בקשה ברורה כוללת גם את הדרך לבדוק אותה."], ["9 ו־10 בנובמבר", "כתבתי את הכללים", "מדריך שכל סוכן קורא לפני שהוא נוגע בקוד.", "יותר מ־600 בדיקות", "כתוב בו במה אסור לגעת, המסלול מהמחשב שלי לנתוני בדיקה ואז לאוויר, ושום דבר לא עולה עד שאני אומר.", "סוכן מתחיל כל פעם מאפס. החלטה שלא נכתבה הולכת לאיבוד."], ["15 בנובמבר", "הפכתי טעות לכלל", "במשך ארבעה ימים פרסמתי שינויי עיצוב בלי להריץ את בדיקות הדפדפן.", "314 בדיקות דפדפן, שוב תקינות", "20 בדיקות נכשלו. סקירה מלאה ב־15 בחודש מצאה אותן והן תוקנו עוד באותו יום. עכשיו כתוב במדריך להריץ את הבדיקות של האזור שנגעת בו לפני פרסום.", "מהירות עובדת רק אם משהו שומר."], ["דצמבר", "אני מכוון, הסוכנים מתחלקים בעבודה", "סוכן מתאם מחליט אם משימה צריכה עוד סוכנים. אני בודק ובוחר.", "7 אפליקציות, לכל אחת פרויקט משלה", "לגרסה הראשית נכנסים רק דרך בקשה שנבדקה. כשסוכן מביא חמש הצעות, אני יכול לקחת ארבע ולהשאיר אחת כמו שהייתה.", "העבודה שלי היא לקבוע מטרה, לבחור ולדעת מתי להגיד לא."]],
+ chT:"איך אני בונה",chS:"ארבע דוגמאות אמיתיות. פתחו את מה שמעניין אתכם.",x1:["כפתור אחד, שש גרסאות", "בניתי מחדש את כרטיס ה־Work של SHAAH בין 25 ל־29 באוקטובר, עד שהספיקה נגיעה אחת."],x2:["מהגרסה הראשונה ועד היום", "שבעה חודשים של SHAAH, זה לצד זה."],x3:["אייקונים שנראו דומים מדי", "שלושה עיגולים על שחור הפכו לצבע אחד וצורה אחת לכל אפליקציה."],x4:["מסך שנפתח לא נכון", "ה־Log של SHAAH הציג טופס שאף אחד לא ביקש."],v:["פסים, תוויות וכפתור נפרד", "כתגיות, יותר מדי קופסאות קטנות", "שלושה בלוקים גדולים, הרבה משקל", "חזרה לפסים, עם כפתור אחד ברור", "נוסף הסכום השבועי", "כל הכרטיס הוא הכפתור. כל יעד מצייר צלע במשולש."],may:"26 במאי 2026, הגרסה הראשונה",now:"25 בדצמבר 2026",res:"יותר מ־780 שינויים שמורים ב־67 ימים שונים. אני מחליט מה נשאר ומה יורד; סוכני AI עוזרים לי לכתוב את הקוד.",bef:"לפני",aft:"אחרי",icP:"אני משתמש באפליקציות האלה זו לצד זו, ורוצה למצוא כל אחת בלי לקרוא. SHAAH שמרה על האייקון שלה, והשאר השתנו סביבה.",logP:"עכשיו קודם מופיעה הרשימה של היום, והטופס נפתח בלחיצה על פעילות. 9 קבצים השתנו, 332 בדיקות יחידה עברו.",pr2:"לצפייה בשינוי ב־GitHub",bars:"חודש לדוגמה: ככל שהעמודה גבוהה יותר, היום היה טוב יותר.",tools:"10 כלים",
+ toolT:"כלים",toolS:"כל אחד עם המקום שבו השתמשתי בו.",see:"לצפייה",
+ conT:"בואו נדבר",conP:"אם אתם מגייסים לתפקידי AI, אוטומציה או פתרונות, או רוצים לדעת איך בניתי משהו כאן, כתבו לי.",mail:"שלחו מייל",loc:"תל אביב. אנגלית, עברית, ספרדית",upd:"עודכן: דצמבר 2026",
+ ck:["לאפשר Google Analytics?","כן","לא","סופר ביקורים. שום דבר לא נשמר אם לא תאשרו."]}
+};
+// Solo se enlaza lo que está pensado para que lo lea cualquiera.
+var G=[
+["Claude Code",{en:"A SHAAH change, from request to release",es:"Un cambio de SHAAH, del pedido a la publicación",he:"שינוי ב־SHAAH, מהבקשה ועד השחרור"},"shaah/pull/181"],
+["Playwright",{en:"Tests that open the app in a real browser before each release",es:"Pruebas que abren la app en un navegador real antes de publicar",he:"בדיקות שפותחות את האפליקציה בדפדפן אמיתי לפני כל שחרור"},"shaah/tree/main/tests"],
+["Supabase, Postgres",{en:"SHAAH's database, one migration per change",es:"La base de datos de SHAAH, una migración por cambio",he:"מסד הנתונים של SHAAH, מיגרציה לכל שינוי"},""],
+["Row Level Security",{en:"Each person can only read their own reminders",es:"Cada persona solo puede leer sus propios recordatorios",he:"כל אחד יכול לקרוא רק את התזכורות שלו"},""],
+["Edge Functions, Web Push",{en:"The daily reminder that reaches the phone",es:"El recordatorio diario que llega al celular",he:"התזכורת היומית שמגיעה לטלפון"},""],
+["Service workers",{en:"Lets SHAAH open without internet",es:"Hace que SHAAH abra sin internet",he:"מאפשר ל־SHAAH להיפתח בלי אינטרנט"},"shaah/blob/main/source/sw-template.js"],
+["MediaPipe Pose",{en:"Finds the body's joints from the camera, on the phone itself",es:"Encuentra las articulaciones con la cámara, en el propio celular",he:"מזהה את מפרקי הגוף מהמצלמה, על הטלפון עצמו"},"coach/blob/main/core.js"],
+["Google Apps Script",{en:"Runs behind Cocina",es:"Funciona detrás de Cocina",he:"רץ מאחורי Cocina"},"#cocina"],
+["DNS, GitHub Pages",{en:"How shaah.dafhq.com reaches the app",es:"Cómo shaah.dafhq.com llega a la app",he:"איך shaah.dafhq.com מגיע לאפליקציה"},"shaah-web"],
+["Python, nmap, Linux",{en:"netaudit, the home network checker",es:"netaudit, el revisor de la red de casa",he:"netaudit, הבודק של הרשת הביתית"},"#netaudit"]
+];
+var LK=['','shaah/tree/main/tests','','shaah/pull/104','shaah/pull/181'];
+function vid(src,poster,w,h,label){return '<video src="'+src+'" poster="'+poster+'" autoplay muted loop playsinline preload="metadata" width="'+w+'" height="'+h+'" aria-label="'+label+'"></video>'}
+function chips(x){return '<ul class="stack">'+x.split(', ').map(function(i){return '<li><bdi>'+i+'</bdi></li>'}).join('')+'</ul>'}
+// Los 24 días de ejemplo del calendario: alto = puntaje, color = nota.
+var DAYS=[98,77,63,66,83,38,21,94,108,118,83,87,87,103,110,95,73,107,80,92,103,83,101,45];
+function bars(cap){var c=function(v){return v>=115?'#FFF1A8':v>=100?'#FFD700':v>=85?'#4ade80':v>=60?'#60a5fa':v>=30?'#f59e0b':'#f97316'};return '<div class="bars" dir="ltr" aria-hidden="true">'+DAYS.map(function(v){return '<i style="height:'+Math.round(v/1.18)+'%;background:'+c(v)+'"></i>'}).join('')+'</div><p class="cap barsc">'+cap+'</p>'}
+function fold(id,head,body,open){return '<details class="fold"'+(id?' id="'+id+'"':'')+(open?' open':'')+'><summary>'+head+'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="in">'+body+'</div></details>'}
+function app(id,ic,media,name,what,cap,stack,extra){return fold(id,'<img src="https://dafhq.com/img/apps/'+ic+'.svg" alt="" width="56" height="56"><span><b>'+name+'</b><span>'+what+'</span></span>','<div class="duo2'+(media?'':' one')+'">'+media+'<div>'+(cap?'<p>'+cap+'</p>':'')+chips(stack)+(extra||'')+'</div></div>')}
+// Captura con notas a los lados: en compu cada nota apunta con una línea; en el celular van numeradas.
+function notes(src,h,N){var n=function(side){return '<ol class="n'+side+'">'+N.map(function(x,i){return x[0]===side?'<li style="--y:'+x[1]+'%;order:'+(i+1)+'" value="'+(i+1)+'"><b><i>'+(i+1)+'</i>'+x[2]+'</b><span>'+x[3]+'</span></li>':''}).join('')+'</ol>'};
+ return '<div class="map">'+n('a')+'<div class="scr"><img src="https://dafhq.com/img/'+src+'.jpg" alt="" loading="lazy" width="804" height="'+h+'">'+N.map(function(x,i){return '<i style="top:'+x[1]+'%;inset-inline-'+(x[0]==='a'?'start':'end')+':-10px">'+(i+1)+'</i>'}).join('')+'</div>'+n('b')+'</div>'}
+// "over 350 tests" -> 350+ grande y "tests" chico; lo que sigue a la coma se lee en el panel.
+function num(s){var m=s.match(/^(\D*)(\d+)\s+([^,]+)/);return '<em><bdi dir="ltr">'+m[2]+(m[1]?'+':'')+'</bdi><span>'+m[3]+'</span></em>'}
+function fig(src,w,h,c){return '<figure><img src="https://dafhq.com/img/'+src+'.jpg" alt="" loading="lazy" width="'+w+'" height="'+h+'"><figcaption>'+c+'</figcaption></figure>'}
+function render(l){
+ var t=T[l],h=document.documentElement;h.lang=l;h.dir=t.dir;
+ var copy={
+en:['I turn everyday problems into <em>working software.</em>','I’m David. I build and test apps with AI, starting with problems I run into myself.','Explore projects','Featured projects','Turn your daily routines into a score from F to S+.','Get spoken posture corrections while you train.','A 2011 MacBook turned into a private cloud.','All projects','Fixing a broken user flow','Projects','Process','Journey','Contact','Next milestone','Previous milestone'],
+es:['Convierto problemas cotidianos en <em>software que funciona.</em>','Soy David. Diseño y pruebo apps con IA para resolver problemas que encuentro en mi día a día.','Ver proyectos','Proyectos destacados','Tus hábitos se convierten en una nota diaria de F a S+.','Recibí correcciones de postura por voz mientras entrenás.','Mi nube privada en un MacBook de 2011.','Todos los proyectos','Cómo corregí el flujo del registro diario','Proyectos','Proceso','Recorrido','Contacto','Siguiente etapa','Etapa anterior'],
+he:['אני הופך בעיות יומיומיות <em>לתוכנה שעובדת.</em>','אני דוד. אני בונה ובודק אפליקציות בעזרת AI כדי לפתור בעיות שאני נתקל בהן בחיי היום־יום.','לפרויקטים','פרויקטים נבחרים','מעקב אחר הרגלים עם ציון יומי מ־F עד S+.','משוב קולי על היציבה בזמן האימון.','מקבוק משנת 2011 שהפך לענן פרטי.','כל הפרויקטים','איך תיקנתי את מסך היומן','פרויקטים','תהליך','המסע שלי','קשר','השלב הבא','השלב הקודם']
+}[l];
+t.h1=copy[0];t.lead=copy[1];
+function feature(id,name,media,i){return '<a class="tile" href="#'+id+'"><div class="cover">'+media+'</div><strong>'+name+' <span>↗</span></strong><p>'+copy[i]+'</p></a>'}
+var diagram='<svg viewBox="0 0 340 164" fill="none" stroke="#94d8fd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="#5783b6" stroke-dasharray="4 5" d="M59 108V79H279V108M170 58V115"/><path d="M147 58a14 14 0 0 1 0-28 23 23 0 0 1 44 2 13 13 0 0 1 1 26Z"/><rect x="43" y="99" width="30" height="49" rx="5"/><path d="M55 142h6"/><rect x="127" y="101" width="86" height="43" rx="5" fill="#10223c"/><path d="M117 145h106l-6 5h-94Z"/><rect x="253" y="103" width="52" height="36" rx="4"/><path d="M279 139v9m-12 0h24M152 116l8 6-8 6m15 0h12" /></svg>';
+var gallery='<h2 id="projects">'+copy[3]+'</h2><div class="gallery">'+feature('shaah','SHAAH',bars(''),4)+feature('coach','Coach',vid('https://dafhq.com/media/coach-clip.mp4','https://dafhq.com/img/coach-clip.jpg',1028,488,'Coach'),5)+feature('homecloud','homecloud',diagram,6)+'</div>';
+var ids=['projects','learn','build','toolkit','contact'],links=t.nav.map(function(n,i){return '<a href="#'+ids[i]+'">'+n+'</a>'});
+ var o='<nav><a class="brand" href="#app">DAF<span>·</span>HQ</a><div class="navr"><div class="links">'+[0,2,1,3,4].map(i=>links[i]).join('')+'</div><div class="lang">'+['en','he','es'].map(function(k){return '<button data-k="'+k+'" class="'+(k===l?'on':'')+'" aria-pressed="'+(k===l)+'">'+({en:'EN',he:'עברית',es:'ES'})[k]+'</button>'}).join('')+'</div></div></nav>';
+ o+='<div class="mnav">'+[0,2,1,4].map((i,j)=>'<a href="#'+ids[i]+'">'+copy[9+j]+'</a>').join('')+'</div>';
+ o+='<header><div><div class="me"><img src="https://dafhq.com/img/david.jpg" alt="David Lerner" width="320" height="320"><p>'+t.place+'<br><span class="open">'+t.open+'</span></p></div><h1>'+t.h1+'</h1><p class="lead">'+t.lead+'</p><div class="ctas"><a class="btn pri" href="#projects">'+copy[2]+' ↓</a><a class="btn sec" href="'+t.cvf+'" title="'+t.cv+'">'+(l==='es'?'CV (EN)':t.cv)+'</a><a class="ghl" href="https://github.com/trypartylol-max" rel="noopener">GitHub</a></div></div>'+
+  '<figure class="stage">'+(true?vid('https://dafhq.com/media/shaah-web.mp4','https://dafhq.com/img/shaah-web.jpg',1600,1000,'SHAAH'):vid('https://dafhq.com/media/shaah-phone.mp4','https://dafhq.com/img/shaah-phone.jpg',804,1440,'SHAAH'))+'<figcaption class="cap">'+t.stage+'</figcaption></figure></header>';
+ o+=gallery; o+='<h2 id="all">'+copy[7]+'</h2><p class="sub">'+t.projS+'</p>';
+ o+='<article id="shaah" class="feat"><div><h3><img src="https://dafhq.com/img/shaah-icon.png" alt="" width="68" height="68">SHAAH</h3><p class="what">'+t.shaah+'</p>'+bars(t.bars)+''+chips('PWA, Supabase, Google OAuth, Android')+'<div class="ctas"><a class="btn pri" href="https://shaah.dafhq.com/demo">'+t.full+'</a><a class="btn sec" href="https://shaah.dafhq.com">'+t.openApp+'</a></div></div>'+
+  '<div class="live" id="live"><img src="https://dafhq.com/img/shaah-today.jpg" alt="" loading="lazy" width="780" height="1480"><div class="go"><button class="btn pri" id="go">'+t.tryHere+'</button><p>'+t.hint+'</p></div></div></article>';
+ var en=l==='es'?'':'-en';
+ o+='<div class="folds">'+app('coach','coach','<div class="shot">'+vid('https://dafhq.com/media/coach-clip.mp4','https://dafhq.com/img/coach-clip.jpg',1028,488,'Coach')+'</div>','Coach',t.coach,t.coachC,'MediaPipe Pose, Computer vision, Voice','<a class="btn sec" href="https://trypartylol-max.github.io/coach/">'+t.openApp+'</a>')+
+  app('netaudit','netaudit','<div class="shot"><img src="https://dafhq.com/img/netaudit-app'+en+'.jpg" alt="" loading="lazy" width="1470" height="1110"></div>','netaudit',t.net,t.netC,'Python, nmap')+
+  fold('cocina','<img src="https://dafhq.com/img/apps/cocina.svg" alt="" width="56" height="56"><span><b>Cocina</b><span>'+t.coc+'</span></span>',notes('cocina-app'+en,1748,t.cocN)+'<div class="side"><div class="scr"><img src="https://dafhq.com/img/cocina-super'+en+'.jpg" alt="" loading="lazy" width="804" height="1748"></div><div><h3>'+t.sup[0]+'</h3><p>'+t.sup[1]+'</p>'+chips('Google Apps Script, Siri')+'</div></div>')+
+  fold('escritorio','<img src="https://dafhq.com/img/apps/escritorio.svg" alt="" width="56" height="56"><span><b>Escritorio</b><span>'+t.esc+'</span></span>',notes('escritorio-app'+en,2080,t.escN)+'<div class="side"><div class="cc" aria-hidden="true"><div class="pull"></div><div class="tiles"><u></u><u></u><u class="w"></u><u class="on">₪<small>'+t.bfr[2]+'</small></u><u></u></div><div class="ask">'+t.bfr[3].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div><div><h3>'+t.bfr[0]+'</h3><p>'+t.bfr[1]+'</p>'+chips('Web app, iPhone Shortcuts, Google Calendar')+'</div></div>')+
+  fold('homecloud','<img src="https://dafhq.com/img/apps/homecloud.svg" alt="" width="56" height="56"><span><b>homecloud</b><span>'+t.cloud+'</span></span>','<div class="net"><div class="nd"><b>'+t.hc.dev[0]+'</b><span>'+t.hc.dev[1]+'</span></div><div class="ln"><span>'+t.hc.ln+'</span></div><div class="nd srv"><b>MacBook Pro 2011</b><span>'+t.hc.srv+'</span><ul>'+t.hc.app.map(function(x){return '<li><b>'+x[0]+'</b>'+x[1]+'</li>'}).join('')+'</ul></div><div class="ln"></div><div class="nd"><b>'+t.hc.out[0]+'</b><span>'+t.hc.out[1]+'</span></div></div><div class="tri">'+t.hc.pr.map(function(x){return '<div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>'}).join('')+'</div>'+chips('Linux, Docker, Self-hosting'))+'</div>';
+var H=[[1038,576],[1026,480],[1026,486],[1026,534],[1020,510],[1158,426]];
+ var hd=function(x){return '<span><b>'+x[0]+'</b><span>'+x[1]+'</span></span>'};
+ o+='<h2 id="learn">'+t.leT+'</h2><p class="sub">'+t.leS+'</p><div class="mile" role="tablist" aria-labelledby="learn">'+t.le.map(function(x,i){return '<button type="button" role="tab" id="mt'+i+'" aria-controls="mp'+i+'">'+num(x[3])+'<i></i><small>'+x[0]+'</small><b>'+x[1]+'</b></button>'}).join('')+'</div><div class="mpan">'+t.le.map(function(x,i){return '<div class="les" role="tabpanel" id="mp'+i+'" aria-labelledby="mt'+i+'"><div><p class="mlead">'+x[2]+'</p><p>'+x[4]+'</p><p class="mfoot">'+(x[3].indexOf(',')>0?'<em>'+x[3]+'</em>':'')+(LK[i]?'<a href="'+GH+LK[i]+'" rel="noopener">'+t.proof+'</a>':'')+'</p></div><div class="mles"><b>'+t.lesson.replace(':','')+'</b><p>'+x[5]+'</p></div></div>'}).join('')+'</div>';
+ o+='<h2 id="build">'+t.chT+'</h2><p class="sub">'+t.chS+'</p><div class="folds plain">'+
+  fold('',hd(t.x1),'<ol class="vers">'+t.v.map(function(c,i){return '<li><div><img src="https://dafhq.com/img/work-'+(i+1)+'.jpg" alt="" loading="lazy" width="'+H[i][0]+'" height="'+H[i][1]+'"></div><p><b>'+(i+1)+'</b>'+c+'</p></li>'}).join('')+'</ol>')+
+  fold('',hd(t.x2),'<div class="chg">'+fig('shaah-may',804,1004,t.may)+fig('shaah-now',804,1004,t.now)+'<p>'+t.res+'</p></div>')+
+  fold('',hd(t.x3),'<div class="chg">'+fig('icons-before',804,560,t.bef)+fig('icons-after',804,560,t.aft)+'<p>'+t.icP+'</p></div>')+
+  fold('flow',hd([copy[8],t.x4[1]]),'<div class="chg">'+fig('log-before',804,1520,t.bef)+fig('log-after',804,1520,t.aft)+'<p>'+t.logP+' <a href="'+GH+'shaah/pull/181" rel="noopener">'+t.pr2+'</a></p></div>')+'</div>';
+ o+='<h2 id="toolkit">'+t.toolT+'</h2><p class="sub">'+t.toolS+'</p><div class="folds plain">'+fold('tools',hd([t.tools,'Claude Code, Playwright, Supabase, MediaPipe, Python…']),'<ul class="tools">'+G.map(function(g){return '<li><b><bdi>'+g[0]+'</bdi></b><span>'+g[1][l]+'</span>'+(g[2]?'<a href="'+(g[2][0]==='#'?g[2]:GH+g[2])+'" rel="noopener" aria-label="'+t.see+': '+g[0]+'">'+t.see+'</a>':'<i></i>')+'</li>'}).join('')+'</ul>')+'</div>';
+ o+='<h2 id="contact">'+t.conT+'</h2><div class="contact"><div><p>'+t.conP+'</p><ul class="cl"><li><a href="mailto:hello.shaah.app@gmail.com">hello.shaah.app@gmail.com</a></li><li><a href="https://github.com/trypartylol-max" rel="noopener">github.com/trypartylol-max</a></li><li>'+t.loc+'</li></ul></div><div class="ctas"><a class="btn pri" href="mailto:hello.shaah.app@gmail.com">'+t.mail+'</a><a class="btn sec" href="https://www.linkedin.com/in/david-lerner-ai/" rel="noopener">LinkedIn</a><a class="btn sec" href="'+t.cvf+'" download>'+t.cv+'</a></div></div>';
+ o+='<footer><span>© 2026 DAF HQ, David Apps Factory</span><span>'+t.upd+'</span></footer>';
+ document.getElementById('app').innerHTML=o;
+ var el=id=>document.getElementById(id), group=el('build').nextElementSibling.nextElementSibling;
+ group.prepend(el('flow'));el('flow').open=true;
+ el('all').before(el('build'),el('build').nextElementSibling,group);
+ document.querySelector('.mile').insertAdjacentHTML('beforebegin','<div class="steps"><button aria-label="'+copy[14]+'">←</button><span aria-live="polite"></span><button aria-label="'+copy[13]+'">→</button></div>');
+ var controls=document.querySelectorAll('.steps button');
+ var each=function(q,f){Array.prototype.forEach.call(document.querySelectorAll(q),f)};
+ document.getElementById('go').onclick=function(){var f=document.createElement('iframe');f.src='https://trypartylol-max.github.io/shaah/?demo';f.title='SHAAH';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');document.getElementById('live').replaceChildren(f);f.focus()};
+ // Los videos solo corren a la vista, y no solos si la persona pidió menos movimiento.
+ var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ each('video',function(v){if(calm){v.removeAttribute('autoplay');v.pause();v.controls=true;return}if(window.IntersectionObserver)new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.2}).observe(v)});
+
+ var opn=function(){var e=location.hash&&document.getElementById(location.hash.slice(1));if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView()}};opn();window.onhashchange=opn;
+ // Hitos: clic o flechas; la línea se pinta hasta el elegido.
+ var ms=[].slice.call(document.querySelectorAll('.mile button')),pick=function(n,go){controls[0].disabled=n===0;controls[1].disabled=n===ms.length-1;controls[0].onclick=()=>pick(n-1,1);controls[1].onclick=()=>pick(n+1,1);document.querySelector('.steps span').textContent=(n+1)+' / '+ms.length;ms.forEach(function(b,i){b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1;b.classList.toggle('past',i<n);document.getElementById('mp'+i).classList.toggle('on',i===n)});document.querySelector('.mpan').style.setProperty('--n',n);if(go){ms[n].focus({preventScroll:true});ms[n].scrollIntoView({block:'nearest',inline:'start',behavior:calm?'auto':'smooth'})}};
+ ms.forEach(function(b,i){b.onclick=function(){pick(i,1)};b.onkeydown=function(e){var f=t.dir==='rtl'?-1:1,n={ArrowRight:i+f,ArrowLeft:i-f,Home:0,End:ms.length-1}[e.key];if(n===undefined)return;e.preventDefault();pick((n+ms.length)%ms.length,1)}});pick(0);
+ each('.lang button',function(b){b.onclick=function(){try{localStorage.setItem('lang',b.dataset.k)}catch(e){}render(b.dataset.k)}});
+}
+var l='en';try{l=localStorage.getItem('lang')||l}catch(e){}
+if(!T[l])l='en';
+render(l);
+})();
+</script>
+<noscript><div class="wrap"><h1>DAF HQ · David Apps Factory</h1><p>Projects: SHAAH (shaah.dafhq.com), Coach, homecloud, netaudit. <a href="https://github.com/trypartylol-max">GitHub</a></p></div></noscript>
+</body>
+</html>
+
